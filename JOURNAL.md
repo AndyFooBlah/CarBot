@@ -105,4 +105,7 @@ Entries before 2026-10-17 were backfilled from git history and session memory. T
 - 2026-12-01T20:11Z [step] deps-fixer: functions/package-lock.json was mangled (npm ci out of sync, TS native entries dropped); restored main's lockfile and re-applied websocket-driver 0.8.3 via npm update (PR #89).
 - 2026-12-02T11:59Z [step] deps-fixer: root package-lock.json ws 8.21.0 -> 8.23.1 and websocket-driver 0.8.0 -> 0.8.3 (functions lockfile already patched).
 - 2026-12-02T11:59Z [step] deps-fixer: functions lockfile was out of sync with package.json (npm ci failed); regenerated it from main's lockfile with minimatch 11.0.10 applied (PR #91).
+- 2026-12-02T12:00Z [step] deps-fixer: functions npm ci failed because package-lock.json was out of sync (missing optional @typescript/native peer entries); regenerated the lockfile with npm install, keeping cross-spawn 7.1.2 (PR #90).
+- 2026-12-02T12:03Z [step] deps-fixer: JOURNAL.md conflicted with main and functions lockfile was out of sync; kept both journal lines, restored main's functions lockfile and re-applied cross-spawn 7.1.2 via npm update (PR #90).
 - 2026-12-02T12:10Z [step] deps-fixer: resolved JOURNAL.md merge conflict with main; kept both entries (PR #93).
+- 2026-12-02T12:04Z [step] deps-fixer: JOURNAL.md conflicted with main; kept both sides, no other changes needed (PR #90).
