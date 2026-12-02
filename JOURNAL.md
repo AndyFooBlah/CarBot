@@ -109,4 +109,6 @@ Entries before 2026-10-17 were backfilled from git history and session memory. T
 - 2026-12-02T12:03Z [step] deps-fixer: JOURNAL.md conflicted with main and functions lockfile was out of sync; kept both journal lines, restored main's functions lockfile and re-applied cross-spawn 7.1.2 via npm update (PR #90).
 - 2026-12-02T12:10Z [step] deps-fixer: resolved JOURNAL.md merge conflict with main; kept both entries (PR #93).
 - 2026-12-02T12:04Z [step] deps-fixer: JOURNAL.md conflicted with main; kept both sides, no other changes needed (PR #90).
+- 2026-12-02T12:16Z [step] deps-fixer: functions lockfile was out of sync with package.json (missing @typescript/native entries, npm ci failed); re-ran npm install in functions to regenerate it, fast-xml-parser stays at 5.12.1 (PR #94).
 - 2026-12-02T12:15Z [step] deps-fixer: npm ci failed because the PR's lockfile was out of sync (it pulled in TypeScript 7.1 dev builds); took main's lockfile and re-ran npm install to apply the minimatch ^11.0.10 override (PR #95).
+- 2026-12-02T12:18Z [step] deps-fixer: JOURNAL.md conflicted with main; kept both sides. functions lockfile already has fast-xml-parser 5.12.1 and npm ci, tsc and lint pass (PR #94).
