@@ -103,4 +103,6 @@ Entries before 2026-10-17 were backfilled from git history and session memory. T
 - 2026-12-01T20:06Z [step] deps-fixer: functions/package-lock.json was out of sync (npm ci failed on missing @typescript/native 7.1.0-dev entries); restored main's lockfile and re-ran npm install so it applies glob 14.0.7 (PR #88).
 - 2026-12-01T20:13Z [step] deps-fixer: functions lockfile was mangled by dependabot (dropped @typescript/native peer entries, npm ci failed); restored main's lockfile and re-applied ws 8.23.1 via npm install (PR #92).
 - 2026-12-01T20:11Z [step] deps-fixer: functions/package-lock.json was mangled (npm ci out of sync, TS native entries dropped); restored main's lockfile and re-applied websocket-driver 0.8.3 via npm update (PR #89).
+- 2026-12-02T11:59Z [step] deps-fixer: root package-lock.json ws 8.21.0 -> 8.23.1 and websocket-driver 0.8.0 -> 0.8.3 (functions lockfile already patched).
 - 2026-12-02T11:59Z [step] deps-fixer: functions lockfile was out of sync with package.json (npm ci failed); regenerated it from main's lockfile with minimatch 11.0.10 applied (PR #91).
+- 2026-12-02T12:10Z [step] deps-fixer: resolved JOURNAL.md merge conflict with main; kept both entries (PR #93).
