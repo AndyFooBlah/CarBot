@@ -49,12 +49,14 @@ export const GEMINI_FLASH_MODEL = 'gemini-3.8-flash';
  * VoiceCommon's model registry derives what each model accepts, and
  * liveConfig.ts asks it (`thinkingLevel: 'auto'`).
  *
- * Before changing the id: check it against the provider's model list, then
+ * Before changing the id: check it against the provider's model docs (the
+ * current model is absent from `models.list` but connects, and is served on
+ * v1alpha and v1beta only, never v1), then
  * run `npm run test:live` (README, "Testing"). src/__tests__/liveModelGuard.test.ts
  * fails if the id appears anywhere else, if it is not a current model in
  * VoiceCommon's registry, or if VoiceCommon's default has moved past it.
  */
-export const GEMINI_LIVE_MODEL = 'gemini-3.8-live';
+export const GEMINI_LIVE_MODEL = 'gemini-live-1';
 
 export interface MintGeminiLiveTokenResponse {
   token: string;

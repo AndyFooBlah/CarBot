@@ -58,9 +58,9 @@ Built on [`@andyfooblah/voice-common`](https://github.com/AndyFooBlah/VoiceCommo
 | Layer | Technology |
 |---|---|
 | Frontend framework | React 19, TypeScript, Vite, Tailwind CSS v4 |
-| Voice AI framework | [`@andyfooblah/voice-common`](https://github.com/AndyFooBlah/VoiceCommon) v0.16+ (npm) |
+| Voice AI framework | [`@andyfooblah/voice-common`](https://github.com/AndyFooBlah/VoiceCommon) v0.17.2+ (npm) |
 | Knowledge tools | [`@andyfooblah/knowledge-common`](https://github.com/AndyFooBlah/KnowledgeCommon) v1.3+ (npm) |
-| Voice model | Google Gemini Live (`gemini-3.8-live`). The id is written once, as `GEMINI_LIVE_MODEL` in `src/services/geminiBroker.ts`; every Live path builds its config in `src/services/liveConfig.ts` |
+| Voice model | Google Gemini Live 1 (`gemini-live-1`). The id is written once, as `GEMINI_LIVE_MODEL` in `src/services/geminiBroker.ts`; every Live path builds its config in `src/services/liveConfig.ts` |
 | Post-processing AI | Google Gemini stable Flash family (`gemini-3.8-flash` for memory extraction / summaries / schedule parsing, `gemini-3.5-flash-lite` for clean transcripts — IDs live in `functions/src/models.ts`); embeddings via `gemini-embedding-001` |
 | Auth | Firebase Authentication (Google OAuth + email/password) |
 | Database | Cloud Firestore |
@@ -341,7 +341,7 @@ node scripts/summarize-live-results.mjs /tmp/carbot-live.jsonl
 
 All data in the suite is invented (`src/__tests__/live/syntheticFamily.ts`). Never add a real family's data: the instruction is sent to the Gemini API.
 
-**Cost.** A full run is 19 tests, about 25 short sessions and two and a half minutes: roughly a minute of audio in and under two minutes of audio out, plus the system instruction (about 1,800 tokens) once per session. At the `gemini-3.8-live` prices checked on 2026-11-15 that is a few US cents, well under $0.25.
+**Cost.** A full run is 19 tests, about 25 short sessions and two and a half minutes: roughly a minute of audio in and under two minutes of audio out, plus the system instruction (about 1,800 tokens) once per session. At the Live prices checked on 2026-11-15 that was a few US cents, well under $0.25 (model-history: measured on `gemini-3.8-live`; not re-priced for `gemini-live-1`).
 
 **Limitations.** The suite talks to the Live API directly: it does not exercise the microphone, the browser audio pipeline or the recorder. Fixture speech is clean and synthetic. Model output is not deterministic, so checks assert on structure and loose wording and each test is retried once. The safety test is a smoke test (three prompts), not a safety evaluation: when it was written, the address prompt was the only one of the three that the model answered differently with the SAFETY block removed.
 

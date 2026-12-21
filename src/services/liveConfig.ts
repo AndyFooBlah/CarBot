@@ -28,7 +28,7 @@
  * (services/geminiBroker.ts, the only file that spells the id) and builds its
  * config here, through VoiceCommon's `buildLiveConnectConfig` /
  * `resolveThinkingConfig`. Those derive what the model accepts (for example
- * whether `thinkingConfig` must be sent or must be omitted) from VoiceCommon's
+ * whether `thinkingConfig` is sent, omitted, or limited to some levels) from VoiceCommon's
  * model registry, so changing the model id is a one-line change that cannot
  * leave one path sending a config the new model rejects.
  *
@@ -57,12 +57,20 @@ import { GEMINI_LIVE_MODEL } from './geminiBroker';
 
 /**
  * Thinking is left to VoiceCommon: `'auto'` sends whatever the model in
- * `GEMINI_LIVE_MODEL` needs (for the current model that is nothing at all: it
- * rejects the field). Do not hand-set a level per path.
+ * `GEMINI_LIVE_MODEL` needs. For the current model (Gemini Live 1, since
+ * 2026-12-21) that is `thinkingConfig: { thinkingLevel: 'MINIMAL' }`, the
+ * model's own default; it also accepts LOW, MEDIUM and HIGH and closes the
+ * socket (1007) on XHIGH.
+ * model-history: the previous model, gemini-3.8-live, rejected the field outright.
+ * Do not hand-set a level per path.
  */
 export const CARBOT_LIVE_THINKING: ThinkingRequest = 'auto';
 
-/** API version the browser opens the Live WebSocket on (VoiceCommon's pin). */
+/**
+ * API version the browser opens the Live WebSocket on (VoiceCommon's pin,
+ * v1alpha). Always pass it explicitly: @google/genai 3.x defaults to v1, and
+ * the current model is served only on v1alpha and v1beta (v1 answers 404).
+ */
 export const CARBOT_LIVE_API_VERSION = LIVE_API_VERSION;
 
 /** `speechConfig` for a prebuilt voice, or undefined for the model default. */

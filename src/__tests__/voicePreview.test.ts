@@ -124,7 +124,7 @@ describe('previewVoice', () => {
         includeEndSessionTool: false,
       }),
     );
-    expect(sdk.connects[0].config).not.toHaveProperty('thinkingConfig');
+    expect(sdk.connects[0].config).toHaveProperty('thinkingConfig', { thinkingLevel: 'MINIMAL' });
     expect(sdk.connects[0].config).not.toHaveProperty('tools');
 
     callbacks().onclose({ code: 1000 });

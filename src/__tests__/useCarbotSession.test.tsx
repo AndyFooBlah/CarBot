@@ -160,7 +160,7 @@ describe('useCarbotSession: the Live config that results', () => {
 
     const sent = configUseSessionSends(lastOptions(), instruction);
     expect(sent).toEqual(buildCarbotLiveConnectConfig({ systemInstruction: instruction, selectedVoice: 'Kore' }));
-    expect(sent).not.toHaveProperty('thinkingConfig');
+    expect(sent.thinkingConfig).toEqual({ thinkingLevel: 'MINIMAL' });
     expect(sent.speechConfig).toEqual({ voiceConfig: { prebuiltVoiceConfig: { voiceName: 'Kore' } } });
     expect(sent.realtimeInputConfig?.automaticActivityDetection).not.toHaveProperty('disabled');
   });

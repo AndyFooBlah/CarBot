@@ -42,9 +42,9 @@ CarBot is a React/TypeScript SPA that uses VoiceCommon (`@andyfooblah/voice-comm
 
 | Layer | Technology |
 |-------|-----------|
-| Framework | VoiceCommon (`@andyfooblah/voice-common` 0.16+) |
+| Framework | VoiceCommon (`@andyfooblah/voice-common` 0.17+) |
 | Frontend | React 19, TypeScript, Vite, Tailwind CSS v4 |
-| Voice AI | Google Gemini Live (`gemini-3.8-live`; see 7.5) |
+| Voice AI | Google Gemini Live 1 (`gemini-live-1`, since 2026-12-21; see 7.5) |
 | Auth | Firebase Authentication (Google OAuth) |
 | Database | Cloud Firestore |
 | Storage | Firebase Cloud Storage |
@@ -440,7 +440,7 @@ VoiceCommon's `useSession` is wired up via the `tokenProvider` option of `initia
 
 ### 7.5 Gemini Live configuration
 
-The Live model id is written once: `GEMINI_LIVE_MODEL` in `src/services/geminiBroker.ts`. Everything a Live session is configured with is assembled in `src/services/liveConfig.ts`, through VoiceCommon's `buildLiveConnectConfig` and `resolveThinkingConfig`. Those read VoiceCommon's Live model registry, which records what each model accepts (the current model rejects any `thinkingConfig`; another requires one), so no path sets a thinking level itself: all pass `'auto'`.
+The Live model id is written once: `GEMINI_LIVE_MODEL` in `src/services/geminiBroker.ts`. Everything a Live session is configured with is assembled in `src/services/liveConfig.ts`, through VoiceCommon's `buildLiveConnectConfig` and `resolveThinkingConfig`. Those read VoiceCommon's Live model registry, which records what each model accepts (`gemini-live-1` takes MINIMAL by default and rejects XHIGH; model-history: the previous `gemini-3.8-live` rejected any `thinkingConfig`), so no path sets a thinking level itself: all pass `'auto'`.
 
 Three code paths open a Live session, and all three go through `liveConfig.ts`:
 

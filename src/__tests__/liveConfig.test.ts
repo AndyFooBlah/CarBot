@@ -81,7 +81,7 @@ const EXPECTED_TOOL_NAMES = [
 
 describe('the model constant', () => {
   it('is the model VoiceCommon would pick by default, and a current one', () => {
-    expect(GEMINI_LIVE_MODEL).toBe('gemini-3.8-live');
+    expect(GEMINI_LIVE_MODEL).toBe('gemini-live-1');
     expect(getLiveModelInfo(GEMINI_LIVE_MODEL)?.status).toBe('current');
     expect(GEMINI_LIVE_MODEL).toBe(DEFAULT_LIVE_MODEL);
   });
@@ -103,28 +103,33 @@ describe('conversation config (useCarbotSession → useSession)', () => {
       speechConfig: { voiceConfig: { prebuiltVoiceConfig: { voiceName: 'Kore' } } },
       sessionResumption: {},
       contextWindowCompression: { slidingWindow: {} },
+      thinkingConfig: { thinkingLevel: 'MINIMAL' },
     });
   });
 
-  it('sends no thinkingConfig: the model rejects one (close 1007)', () => {
+  it("sends thinkingLevel MINIMAL, the model's default (XHIGH would close 1007)", () => {
     const config = buildCarbotLiveConnectConfig({ systemInstruction: INSTRUCTION, selectedVoice: 'Kore' });
-    expect(config).not.toHaveProperty('thinkingConfig');
-    expect(resolveThinkingConfig(GEMINI_LIVE_MODEL, CARBOT_LIVE_THINKING)).toBeUndefined();
+    expect(config.thinkingConfig).toEqual({ thinkingLevel: 'MINIMAL' });
+    expect(resolveThinkingConfig(GEMINI_LIVE_MODEL, CARBOT_LIVE_THINKING)).toEqual({ thinkingLevel: 'MINIMAL' });
   });
 
-  it("'auto' gives the same config the hand-set 'none' used to", () => {
-    // Until voice-common 0.16.0 CarBot passed thinkingLevel: 'none' itself.
+  it("'auto' differs from 'none' only by the MINIMAL thinkingConfig", () => {
+    // Until voice-common 0.16.0 CarBot passed thinkingLevel: 'none' itself;
+    // on the previous model the two were identical.
     const base = {
       model: GEMINI_LIVE_MODEL,
       systemInstruction: INSTRUCTION,
       tools: CARBOT_LIVE_TOOLS,
       speechConfig: carbotSpeechConfig('Kore'),
     };
-    expect(buildLiveConnectConfig({ ...base, thinkingLevel: 'auto' })).toEqual(
-      buildLiveConnectConfig({ ...base, thinkingLevel: 'none' }),
-    );
+    const none = buildLiveConnectConfig({ ...base, thinkingLevel: 'none' });
+    expect(none).not.toHaveProperty('thinkingConfig');
+    expect(buildLiveConnectConfig({ ...base, thinkingLevel: 'auto' })).toEqual({
+      ...none,
+      thinkingConfig: { thinkingLevel: 'MINIMAL' },
+    });
     expect(buildCarbotLiveConnectConfig({ systemInstruction: INSTRUCTION, selectedVoice: 'Kore' })).toEqual(
-      buildLiveConnectConfig({ ...base, thinkingLevel: 'none' }),
+      buildLiveConnectConfig({ ...base, thinkingLevel: 'auto' }),
     );
   });
 
@@ -187,6 +192,7 @@ describe('voice audition config (voicePreview.ts → ai.live.connect)', () => {
       speechConfig: { voiceConfig: { prebuiltVoiceConfig: { voiceName: 'Zephyr' } } },
       sessionResumption: {},
       contextWindowCompression: { slidingWindow: {} },
+      thinkingConfig: { thinkingLevel: 'MINIMAL' },
     });
   });
 
@@ -201,10 +207,11 @@ describe('voice audition config (voicePreview.ts → ai.live.connect)', () => {
     );
   });
 
-  it('has no tools and no thinkingConfig (it once carried its own)', () => {
+  it("has no tools and the registry's thinkingConfig, not a hand-set one (it once carried its own)", () => {
     const config = buildVoicePreviewConnectConfig('Zephyr');
     expect(config).not.toHaveProperty('tools');
-    expect(config).not.toHaveProperty('thinkingConfig');
+    expect(config.thinkingConfig).toEqual(resolveThinkingConfig(GEMINI_LIVE_MODEL, 'auto'));
+    expect(config.thinkingConfig).toEqual({ thinkingLevel: 'MINIMAL' });
   });
 
   it('asks for one fixed sentence', () => {
@@ -217,7 +224,7 @@ describe('diagnostics probe setup (liveProbe.ts → raw WebSocket)', () => {
     expect(buildLiveSetupMessage()).toEqual({
       setup: {
         model: `models/${GEMINI_LIVE_MODEL}`,
-        generationConfig: { responseModalities: ['AUDIO'] },
+        generationConfig: { responseModalities: ['AUDIO'], thinkingConfig: { thinkingLevel: 'MINIMAL' } },
       },
     });
   });
