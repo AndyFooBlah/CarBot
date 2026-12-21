@@ -13,19 +13,19 @@
   },
   "main": "lib/index.js",
   "dependencies": {
-    "@google/genai": "^3.8.0",
-    "firebase-admin": "^14.6.0",
-    "firebase-functions": "^7.4.0",
+    "@google/genai": "^3.10.0",
+    "firebase-admin": "^14.7.0",
+    "firebase-functions": "^7.4.1",
     "googleapis": "^191.0.0"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
-    "@types/node": "^26.6.11",
+    "@types/node": "^26.6.12",
     "@typescript/native": "npm:typescript@~7.0.2",
-    "eslint": "^10.16.0",
+    "eslint": "^10.17.0",
     "globals": "^17.15.0",
     "typescript": "npm:@typescript/typescript6@^6.0.2",
-    "typescript-eslint": "^8.75.0"
+    "typescript-eslint": "^8.76.0"
   },
   "private": true,
   "overrides": {

@@ -120,3 +120,5 @@ Entries before 2026-10-17 were backfilled from git history and session memory. T
 - 2026-12-14T14:13Z [step] deps-fixer: npm ci failed because both package-lock.json files were out of sync with package.json (missing @typescript/native 7.1.0-dev entries); re-ran npm install to regenerate lockfiles, type-check/lint/tests/build pass (PR #100).
 - 2026-12-14T14:19Z [step] deps-fixer: merge conflict in JOURNAL.md with main; kept both entries, verified lockfiles and CI commands (PR #101).
 - 2026-12-21T14:14Z [step] deps-fixer: functions/package-lock.json was out of sync with package.json (npm ci failed, missing @typescript/native 7.1.2 entries); regenerated lockfile with npm install, googleapis stays at 191 (PR #104).
+- 2026-12-21T14:12Z [step] deps-fixer: lockfiles were out of sync (npm ci missing @typescript/native 7.1.2 entries); re-ran npm install in root and functions/ to regenerate them (PR #103).
+- 2026-12-21T14:21Z [step] deps-fixer: merge conflict in functions/package.json, package-lock.json and JOURNAL.md after main moved; took main's deps and lockfile, re-applied googleapis ^191.0.0 via npm install (PR #104).
