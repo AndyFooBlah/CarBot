@@ -122,3 +122,4 @@ Entries before 2026-10-17 were backfilled from git history and session memory. T
 - 2026-12-21T14:14Z [step] deps-fixer: functions/package-lock.json was out of sync with package.json (npm ci failed, missing @typescript/native 7.1.2 entries); regenerated lockfile with npm install, googleapis stays at 191 (PR #104).
 - 2026-12-21T14:12Z [step] deps-fixer: lockfiles were out of sync (npm ci missing @typescript/native 7.1.2 entries); re-ran npm install in root and functions/ to regenerate them (PR #103).
 - 2026-12-21T14:21Z [step] deps-fixer: merge conflict in functions/package.json, package-lock.json and JOURNAL.md after main moved; took main's deps and lockfile, re-applied googleapis ^191.0.0 via npm install (PR #104).
+- 2026-12-21T21:51Z [step] deps-fixer: added semver ^7.8.6 override in functions/ (7.7.4 -> 7.8.6, GHSA-rfgr-cjwv-66j6).
