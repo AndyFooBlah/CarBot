@@ -279,8 +279,8 @@ describe('Live model guard: the scanner catches what it should', () => {
   it('allows the constant, marked history lines and non-Live models', () => {
     expect(classifyLine(CONSTANT_FILE, 1, "export const GEMINI_LIVE_MODEL = 'gemini-live-1';")).toEqual([]);
     expect(classifyLine('src/a.ts', 1, '// model-history: replaced gemini-3.1-flash-live-preview in 2026-09')).toEqual([]);
-    expect(classifyLine('functions/src/models.ts', 1, "export const FLASH_MODEL = 'gemini-3.8-flash';")).toEqual([]);
-    expect(classifyLine('src/a.ts', 1, "'gemini-3.5-flash-lite' 'gemini-embedding-001'")).toEqual([]);
+    expect(classifyLine('functions/src/models.ts', 1, "export const FLASH_MODEL = 'gemini-helium';")).toEqual([]);
+    expect(classifyLine('src/a.ts', 1, "'gemini-helium' 'gemini-embedding-001'")).toEqual([]);
   });
 
   it('flags a new place that opens a Live session', () => {

@@ -32,7 +32,7 @@ import { GoogleGenAI } from '@google/genai';
 import { HttpsError, CallableRequest } from 'firebase-functions/v2/https';
 import { logger } from 'firebase-functions';
 import { enforceRateLimit } from './rateLimit';
-import { FLASH_MODEL, FLASH_LITE_MODEL } from './models';
+import { FLASH_MODEL, FLASH_LITE_MODEL, DEFAULT_THINKING_LEVEL } from './models';
 import { KID_SAFETY_SETTINGS } from './safety';
 
 /**
@@ -41,13 +41,13 @@ import { KID_SAFETY_SETTINGS } from './safety';
  * signed-in user (subject to the rate limit), so only include what our
  * features actually need.
  */
-const ALLOWED_MODELS = new Set<string>([
-  'gemini-3.1-pro-preview',
+export const ALLOWED_MODELS: ReadonlySet<string> = new Set<string>([
   FLASH_MODEL,
   FLASH_LITE_MODEL,
-  'gemini-2.5-flash',
   'gemini-embedding-001',
 ]);
+// model-history: gemini-3.1-pro-preview and gemini-2.5-flash were removed on
+// 2026-12-29 (no feature used them; Gemini 2.x/3.x retired by the owner).
 
 
 /**
@@ -121,6 +121,11 @@ export function buildInvokeGeminiHandler(deps: {
           safeConfig[key] = (config as Record<string, unknown>)[key];
         }
       }
+    }
+    // gemini-helium thinks at HIGH by default. Callers that say nothing
+    // (KnowledgeCommon's date parsing, schedule parsing) get LOW instead.
+    if (safeConfig.thinkingConfig === undefined) {
+      safeConfig.thinkingConfig = { thinkingLevel: DEFAULT_THINKING_LEVEL };
     }
     if (typeof safeConfig.candidateCount === 'number' && safeConfig.candidateCount > 1) {
       safeConfig.candidateCount = 1;

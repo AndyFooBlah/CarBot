@@ -61,7 +61,7 @@ Built on [`@andyfooblah/voice-common`](https://github.com/AndyFooBlah/VoiceCommo
 | Voice AI framework | [`@andyfooblah/voice-common`](https://github.com/AndyFooBlah/VoiceCommon) v0.17.2+ (npm) |
 | Knowledge tools | [`@andyfooblah/knowledge-common`](https://github.com/AndyFooBlah/KnowledgeCommon) v1.3+ (npm) |
 | Voice model | Google Gemini Live 1 (`gemini-live-1`). The id is written once, as `GEMINI_LIVE_MODEL` in `src/services/geminiBroker.ts`; every Live path builds its config in `src/services/liveConfig.ts` |
-| Post-processing AI | Google Gemini stable Flash family (`gemini-3.8-flash` for memory extraction / summaries / schedule parsing, `gemini-3.5-flash-lite` for clean transcripts — IDs live in `functions/src/models.ts`); embeddings via `gemini-embedding-001` |
+| Post-processing AI | Google Gemini 4 (`gemini-helium`, thinking level LOW) for memory extraction, summaries, schedule parsing, date parsing and clean transcripts; IDs live in `functions/src/models.ts`; embeddings via `gemini-embedding-001` |
 | Auth | Firebase Authentication (Google OAuth + email/password) |
 | Database | Cloud Firestore |
 | Storage | Firebase Cloud Storage |

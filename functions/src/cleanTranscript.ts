@@ -22,7 +22,7 @@
 
 import { getFirestore, Timestamp } from 'firebase-admin/firestore';
 import { geminiApiKey } from './memoryExtraction';
-import { FLASH_LITE_MODEL } from './models';
+import { FLASH_LITE_MODEL, DEFAULT_THINKING_LEVEL } from './models';
 import type { TranscriptEntry, SessionDocument, UserDocument } from './types';
 
 const CLEAN_TRANSCRIPT_PROMPT = `You are cleaning up a raw voice transcription from a car conversation between a parent, their child, and an AI assistant named CarBot.
@@ -117,7 +117,7 @@ export async function generateCleanTranscript(
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
         contents: [{ parts: [{ text: prompt }] }],
-        generationConfig: { temperature: 0.1, maxOutputTokens: 8192 },
+        generationConfig: { temperature: 0.1, maxOutputTokens: 8192, thinkingConfig: { thinkingLevel: DEFAULT_THINKING_LEVEL } },
       }),
     },
   );

@@ -31,7 +31,7 @@
 
 import { getFirestore, Timestamp } from 'firebase-admin/firestore';
 import { defineSecret } from 'firebase-functions/params';
-import { FLASH_MODEL } from './models';
+import { FLASH_MODEL, DEFAULT_THINKING_LEVEL } from './models';
 import type { MemoryFact, TranscriptEntry, SessionDocument } from './types';
 
 export const geminiApiKey = defineSecret('GEMINI_API_KEY');
@@ -170,7 +170,7 @@ export async function extractMemoriesFromSession(sessionId: string): Promise<voi
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
         contents: [{ parts: [{ text: MEMORY_EXTRACTION_PROMPT + transcriptText }] }],
-        generationConfig: { temperature: 0.2, maxOutputTokens: 2048 },
+        generationConfig: { temperature: 0.2, maxOutputTokens: 2048, thinkingConfig: { thinkingLevel: DEFAULT_THINKING_LEVEL } },
       }),
     },
   );

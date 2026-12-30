@@ -34,9 +34,11 @@ import { functions } from '@andyfooblah/voice-common';
 /**
  * The one Gemini text model the browser names directly (schedule parsing in
  * SettingsPage). Must be in the server allow-list; keep in sync with
- * `FLASH_MODEL` in functions/src/models.ts (verified 2026-09-10).
+ * `FLASH_MODEL` in functions/src/models.ts (gemini-helium, the Gemini 4
+ * Flash-class model, verified 2026-12-29; model-history: gemini-3.8-flash).
+ * KnowledgeCommon's date/time parsing is pointed at it too (src/index.tsx).
  */
-export const GEMINI_FLASH_MODEL = 'gemini-3.8-flash';
+export const GEMINI_FLASH_MODEL = 'gemini-helium';
 
 /**
  * The Gemini Live model. This is the ONLY place the id is written: every Live

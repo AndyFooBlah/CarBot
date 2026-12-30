@@ -88,13 +88,13 @@ describe('getCleanTranscript', () => {
     const cleanData = {
       entries: MOCK_ENTRIES,
       generatedAt: { toDate: () => now, toMillis: () => now.getTime() },
-      model: 'gemini-2.0-flash',
+      model: 'gemini-helium',
     };
     mockDocExists(cleanData);
     const result = await getCleanTranscript('session-1');
     expect(result).not.toBeNull();
     expect(result!.entries).toEqual(MOCK_ENTRIES);
-    expect(result!.model).toBe('gemini-2.0-flash');
+    expect(result!.model).toBe('gemini-helium');
   });
 
   it('returns null when document does not exist', async () => {
@@ -142,7 +142,7 @@ describe('getActiveTranscript', () => {
   it('falls back to clean transcript when no edits exist (clean type)', async () => {
     const cleanEntries = [{ role: 'bot', text: 'Clean response', messageIndex: 1 }];
     mockDocsResult([]); // no edits
-    mockDocExists({ entries: cleanEntries, generatedAt: {}, model: 'gemini-2.0-flash' }); // clean doc
+    mockDocExists({ entries: cleanEntries, generatedAt: {}, model: 'gemini-helium' }); // clean doc
     const result = await getActiveTranscript('session-1', 'clean');
     expect(result).toEqual(cleanEntries);
   });

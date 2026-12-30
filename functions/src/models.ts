@@ -18,23 +18,39 @@
  * browser names directly is `GEMINI_FLASH_MODEL` in
  * `src/services/geminiBroker.ts`; keep the two in sync.
  *
- * Verified against https://ai.google.dev/gemini-api/docs/models on
- * 2026-09-10. Google shuts preview models down with short notice and a
- * retired ID returns 404, so prefer stable IDs here and re-verify before
- * changing. The `probeModels` callable (probeModels.ts) sends a 1-token
- * prompt to every model in POST_SESSION_MODELS from the /diagnostics page so
- * a retired model shows up red instead of failing silently in the nightly
- * jobs (#32).
+ * Since 2026-12-29 every text call runs on Gemini 4 (`gemini-helium`, the
+ * Gemini 4 Flash-class model; note the id has no "4-"), per the owner's
+ * decision to retire Gemini 2.x and 3.x.
+ * model-history: gemini-3.8-flash and gemini-3.5-flash-lite before that.
+ * Verified on 2026-12-29 with a real call
+ * on the Gemini API (generativelanguage v1beta, API key), the API these
+ * functions call. A retired ID returns 404, so re-verify before changing.
+ * The `probeModels` callable (probeModels.ts) sends a 1-token prompt to every
+ * model in POST_SESSION_MODELS from the /diagnostics page so a retired model
+ * shows up red instead of failing silently in the nightly jobs (#32).
  */
 
-/** Newest stable Flash — memory extraction, session summary, schedule parsing. */
-export const FLASH_MODEL = 'gemini-3.8-flash';
+/** Gemini 4 Flash-class — memory extraction, session summary, schedule parsing. */
+export const FLASH_MODEL = 'gemini-helium';
 
-/** Stable Flash-Lite — clean-transcript generation (large input, low reasoning). */
-export const FLASH_LITE_MODEL = 'gemini-3.5-flash-lite';
+/**
+ * Clean-transcript generation (large input, low reasoning). Gemini 4 has no
+ * separate Lite id, so this is the same model; the constant stays so the
+ * call sites keep saying which job they are.
+ */
+export const FLASH_LITE_MODEL = 'gemini-helium';
+
+/**
+ * Thinking level for the post-session jobs and the broker's default.
+ * gemini-helium thinks at HIGH unless told otherwise, which is slow, costly,
+ * and spends the `maxOutputTokens` budget before any text appears. These are
+ * extraction and rewriting tasks, so LOW is enough. Never send a 2.5-style
+ * `thinkingBudget` to it.
+ */
+export const DEFAULT_THINKING_LEVEL = 'LOW';
 
 /** Text embeddings for the Wikipedia RAG cache (still served; successor is gemini-embedding-2). */
 export const EMBEDDING_MODEL = 'gemini-embedding-001';
 
 /** Models exercised by the post-session pipeline; each is probed by `probeModels`. */
-export const POST_SESSION_MODELS: readonly string[] = [FLASH_MODEL, FLASH_LITE_MODEL];
+export const POST_SESSION_MODELS: readonly string[] = [...new Set([FLASH_MODEL, FLASH_LITE_MODEL])];

@@ -27,7 +27,7 @@ import App from './App';
 import { initializeVoiceCommon, db } from '@andyfooblah/voice-common';
 import { initializeKnowledgeCommon } from '@andyfooblah/knowledge-common';
 import { proxyGetWeather, proxySearchPlace, proxyGetDistanceBetweenPlaces, proxyCacheWikipediaArticle } from './services/geoProxy';
-import { mintGeminiLiveToken, invokeGemini, embedGemini } from './services/geminiBroker';
+import { mintGeminiLiveToken, invokeGemini, embedGemini, GEMINI_FLASH_MODEL } from './services/geminiBroker';
 
 initializeVoiceCommon({
   firebase: {
@@ -49,6 +49,9 @@ initializeKnowledgeCommon({
   // (server-side Cloud Function callables that hold GEMINI_API_KEY in Firebase
   // Secret Manager). The long-lived key never reaches the browser.
   gemini: { invokeGemini, embedContent: embedGemini },
+  // model-history: KnowledgeCommon 1.3.1 defaults its date/time model to gemini-3.5-flash-lite,
+  // which the broker no longer allows; point it at the broker's Flash model.
+  models: { dateTime: GEMINI_FLASH_MODEL },
   firestore: db,
   // Maps and Weather APIs don't allow browser CORS; route through geoProxy Cloud Function.
   toolOverrides: {

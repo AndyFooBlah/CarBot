@@ -43,7 +43,7 @@ import { getFirestore } from 'firebase-admin/firestore';
 import { google } from 'googleapis';
 import { defineBoolean, defineSecret } from 'firebase-functions/params';
 import { geminiApiKey } from './memoryExtraction';
-import { FLASH_MODEL } from './models';
+import { FLASH_MODEL, DEFAULT_THINKING_LEVEL } from './models';
 import { KID_SAFETY_SETTINGS } from './safety';
 import type { SessionDocument, UserDocument, TranscriptEntry } from './types';
 import { EMAIL_FLAG, emailDisabledMessage, emailFeaturesEnabled } from './emailFlag';
@@ -197,7 +197,7 @@ export async function sendSessionSummaryEmail(sessionId: string): Promise<void> 
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           contents: [{ parts: [{ text: prompt }] }],
-          generationConfig: { temperature: 0.5, maxOutputTokens: 1024 },
+          generationConfig: { temperature: 0.5, maxOutputTokens: 1024, thinkingConfig: { thinkingLevel: DEFAULT_THINKING_LEVEL } },
           safetySettings: KID_SAFETY_SETTINGS,
         }),
       },
