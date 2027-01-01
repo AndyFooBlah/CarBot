@@ -144,3 +144,4 @@ Entries before 2026-10-17 were backfilled from git history and session memory. T
 - 2026-12-31T20:46Z [step] deps-fixer: functions/package-lock.json was out of sync (npm ci missing @typescript/typescript-* 7.1.2 platform packages); regenerated lockfile with ws 8.23.4, npm ci/tsc/lint pass (PR #116).
 - 2026-12-31T20:45Z [step] deps-fixer: package-lock.json was out of sync with package.json (npm ci failed, missing @typescript/typescript-* 7.1.2 entries); took main's lockfile and re-locked so ws resolves 8.23.4; no code changes (PR #115).
 - 2026-12-31T20:48Z [step] deps-fixer: only JOURNAL.md conflicted with main; kept both journal lines, functions npm ci/tsc pass with ws 8.23.4, no code changes (PR #116).
+- 2027-01-01T21:01Z [step] deps-fixer: functions glob override ^14.0.9 -> ^15.0.14 (resolves 15.0.21), lockfile updated; npm ci, tsc, lint pass.
